@@ -213,208 +213,251 @@ window.showToast = function(type, title, message) {
 /* ============================================================
    NASYID AUTO-PLAYER — INSTANT AUTOPLAY + FADE-IN VOLUME
    ============================================================ */
+
 (function initNasyidAudio() {
-  const wrap  = document.getElementById('navAudioWrap');
-  const btn   = document.getElementById('navAudioBtn');
+  const wrap = document.getElementById('navAudioWrap');
+  const btn = document.getElementById('navAudioBtn');
   const audio = document.getElementById('audioNasyid');
+  const preloader = document.getElementById('preloader');
 
-  if (!wrap || !btn || !audio) return;
-
-  // === STATE ===
-  const wasPaused  = sessionStorage.getItem('nasyid-paused') === 'true';
-  const savedTime  = parseFloat(sessionStorage.getItem('nasyid-time') || '0');
-  const wasUnmuted = sessionStorage.getItem('nasyid-unmuted') === 'true';
+  if (!audio) return;
 
   const TARGET_VOLUME = 0.75;
 
-  // === 1. MULAI DARI MUTED (browser izinkan ini) ===
-  audio.muted = true;
-  audio.volume = 0;
+  const wasPaused =
+    sessionStorage.getItem('nasyid-paused') === 'true';
 
-  // === 2. LANJUTKAN POSISI ===
-  if (savedTime > 0) {
-    const restore = () => {
-      if (savedTime < audio.duration) {
-        try { audio.currentTime = savedTime; } catch (e) {}
-      }
-    };
-    if (audio.readyState >= 1) restore();
-    else audio.addEventListener('loadedmetadata', restore, { once: true });
+  const savedTime = parseFloat(
+    sessionStorage.getItem('nasyid-time') || '0'
+  );
+
+  let interacted = false;
+  let fadeInterval = null;
+
+  // === 1. PERSIAPAN AUDIO ===
+  audio.volume = 0;
+  audio.muted = true;
+
+  // === 2. RESTORE POSISI MUSIK ===
+  function restoreTime() {
+    if (
+      savedTime > 0 &&
+      Number.isFinite(audio.duration) &&
+      savedTime < audio.duration
+    ) {
+      audio.currentTime = savedTime;
+    }
   }
 
-  // === 3. FADE-IN VOLUME ===
+  if (audio.readyState >= 1) {
+    restoreTime();
+  } else {
+    audio.addEventListener('loadedmetadata', restoreTime, {
+      once: true
+    });
+  }
+
+  // === 3. UPDATE TOMBOL ===
+  function updateUI(playing) {
+    if (!wrap || !btn) return;
+
+    wrap.classList.toggle('playing', playing);
+
+    btn.setAttribute(
+      'aria-label',
+      playing ? 'Pause Nasyid' : 'Play Nasyid'
+    );
+  }
+
+  // === 4. FADE IN ===
   function fadeInVolume(duration = 1200) {
-    const steps = 30;
-    const stepVal = TARGET_VOLUME / steps;
-    const interval = duration / steps;
-    let current = 0;
+    clearInterval(fadeInterval);
 
     audio.muted = false;
 
-    const fade = setInterval(() => {
-      current += stepVal;
+    const steps = 30;
+    const interval = duration / steps;
+    const stepValue = TARGET_VOLUME / steps;
+
+    let current = audio.volume;
+
+    fadeInterval = setInterval(() => {
+      current = Math.min(
+        current + stepValue,
+        TARGET_VOLUME
+      );
+
+      audio.volume = current;
+
       if (current >= TARGET_VOLUME) {
-        audio.volume = TARGET_VOLUME;
-        clearInterval(fade);
-      } else {
-        audio.volume = current;
+        clearInterval(fadeInterval);
       }
     }, interval);
   }
 
-  // === 4. PLAY + UNMUTE ===
-  function playAndUnmute() {
+  // === 5. MULAI MUSIK ===
+  function startNasyid() {
     if (wasPaused) return;
 
     audio.play().then(() => {
-      wrap.classList.add('playing');
-      btn.setAttribute('aria-label', 'Pause Nasyid');
+      updateUI(true);
 
-      // Coba unmute langsung (jika browser izinkan)
-      audio.muted = false;
-      audio.volume = TARGET_VOLUME;
+      sessionStorage.setItem(
+        'nasyid-playing',
+        'true'
+      );
 
-      // Jika ternyata volume nol (diblokir), coba lagi saat interaksi
-      if (audio.volume === 0) {
-        audio.muted = true;
+      // Jika belum ada interaksi, tetap muted
+      if (interacted) {
+        fadeInVolume(1200);
       }
-    }).catch(() => {
-      // Play diblokir — biarkan muted-autoplay yang jalan duluan
+    }).catch(error => {
+      console.log('Autoplay menunggu interaksi:', error);
     });
   }
 
-  // === 5. AUTOPLAY MUTED (instan, diizinkan browser) ===
-  function startAutoplay() {
-    if (wasPaused) return;
-
-    audio.muted = true;
-    audio.play().then(() => {
-      wrap.classList.add('playing');
-      btn.setAttribute('aria-label', 'Pause Nasyid');
-      sessionStorage.setItem('nasyid-playing', 'true');
-
-      // Coba langsung unmute (untuk browser longgar / user pernah interaksi)
-      const tryUnmute = () => {
-        audio.muted = false;
-        audio.volume = TARGET_VOLUME;
-      };
-
-      // Jika user sudah pernah unmute sebelumnya di tab yang sama, langsung unmute
-      if (wasUnmuted) {
-        tryUnmute();
-      } else {
-        // Coba unmute juga (jika browser izinkan) — jika tidak, akan di-unmute saat interaksi
-        tryUnmute();
-
-        // Cek apakah unmute berhasil: jika audio.muted masih true, berarti diblokir
-        setTimeout(() => {
-          if (audio.muted) {
-            // Browser blokir unmute — nanti di-unmute saat interaksi
-            audio.muted = true;
-            audio.volume = 0;
-          } else {
-            sessionStorage.setItem('nasyid-unmuted', 'true');
-          }
-        }, 150);
-      }
-    }).catch(() => {
-      // Sangat jarang: browser blokir muted autoplay
-      // Fallback: tunggu interaksi
-    });
+  // === 6. OPENING SELESAI ===
+  function onOpeningFinished() {
+    if (!wasPaused) {
+      startNasyid();
+    }
   }
 
-  // === 6. JALANKAN AUTOPLAY SEGERA ===
-  startAutoplay();
+  // Jalankan musik setelah preloader selesai
+  if (preloader) {
+    const observer = new MutationObserver(() => {
+      const finished =
+        preloader.classList.contains('hide') ||
+        preloader.classList.contains('hidden');
 
-  // Coba lagi saat window load (untuk audio yang butuh waktu load)
-  window.addEventListener('load', () => {
-    if (audio.paused && !wasPaused) startAutoplay();
-  });
+      if (finished) {
+        onOpeningFinished();
+        observer.disconnect();
+      }
+    });
 
-  // === 7. UNMUTE SAAT INTERAKSI PERTAMA ===
-  const interactionEvents = ['click', 'touchstart', 'keydown', 'scroll', 'pointerdown', 'mousemove', 'wheel'];
-  let interacted = false;
+    observer.observe(preloader, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  } else {
+    onOpeningFinished();
+  }
+
+  // === 7. INTERAKSI PERTAMA ===
+  const interactionEvents = [
+    'click',
+    'touchstart',
+    'keydown',
+    'pointerdown'
+  ];
 
   function onFirstInteraction() {
     if (interacted) return;
+
     interacted = true;
 
-    if (wasPaused) return;
-
-    // Jika audio sedang muted, unmute dengan fade-in
-    if (audio.muted) {
-      fadeInVolume(1000);
-      sessionStorage.setItem('nasyid-unmuted', 'true');
-    }
-    // Jika audio sedang paused (karena browser blokir play), coba play + unmute
-    else if (audio.paused) {
-      audio.play().then(() => {
-        wrap.classList.add('playing');
-        sessionStorage.setItem('nasyid-playing', 'true');
-      }).catch(() => {});
+    if (!wasPaused) {
+      if (audio.paused) {
+        audio.play().then(() => {
+          updateUI(true);
+          fadeInVolume(1200);
+        }).catch(() => {});
+      } else if (audio.muted) {
+        fadeInVolume(1200);
+      }
     }
 
-    interactionEvents.forEach(ev => {
-      document.removeEventListener(ev, onFirstInteraction, { passive: true });
+    interactionEvents.forEach(event => {
+      document.removeEventListener(
+        event,
+        onFirstInteraction
+      );
     });
   }
 
-  interactionEvents.forEach(ev => {
-    document.addEventListener(ev, onFirstInteraction, { passive: true });
+  interactionEvents.forEach(event => {
+    document.addEventListener(
+      event,
+      onFirstInteraction,
+      { passive: true }
+    );
   });
 
   // === 8. TOGGLE MANUAL ===
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
+  if (btn) {
+    btn.addEventListener('click', event => {
+      event.stopPropagation();
 
-    if (audio.paused) {
-      // Play manual
-      audio.muted = false;
-      audio.volume = TARGET_VOLUME;
-      audio.play().then(() => {
-        wrap.classList.add('playing');
-        btn.setAttribute('aria-label', 'Pause Nasyid');
-        sessionStorage.setItem('nasyid-paused', 'false');
-        sessionStorage.setItem('nasyid-unmuted', 'true');
-      }).catch(err => console.warn('Play failed:', err));
-    } else {
-      // Pause manual
-      audio.pause();
-      wrap.classList.remove('playing');
-      btn.setAttribute('aria-label', 'Play Nasyid');
-      sessionStorage.setItem('nasyid-paused', 'true');
-      sessionStorage.setItem('nasyid-playing', 'false');
-    }
-  });
+      if (audio.paused) {
+        audio.muted = false;
+        audio.volume = TARGET_VOLUME;
 
-  // === 9. SINKRONISASI UI ===
+        audio.play().then(() => {
+          updateUI(true);
+
+          sessionStorage.setItem(
+            'nasyid-paused',
+            'false'
+          );
+
+          sessionStorage.setItem(
+            'nasyid-unmuted',
+            'true'
+          );
+        }).catch(console.warn);
+
+      } else {
+        audio.pause();
+
+        updateUI(false);
+
+        sessionStorage.setItem(
+          'nasyid-paused',
+          'true'
+        );
+
+        sessionStorage.setItem(
+          'nasyid-playing',
+          'false'
+        );
+      }
+    });
+  }
+
+  // === 9. SINKRONISASI AUDIO ===
   audio.addEventListener('play', () => {
-    wrap.classList.add('playing');
-    btn.setAttribute('aria-label', 'Pause Nasyid');
-  });
-  audio.addEventListener('pause', () => {
-    wrap.classList.remove('playing');
-    btn.setAttribute('aria-label', 'Play Nasyid');
+    updateUI(true);
   });
 
-  // === 10. SIMPAN POSISI & STATE ===
+  audio.addEventListener('pause', () => {
+    updateUI(false);
+  });
+
+  // === 10. SIMPAN POSISI ===
   audio.addEventListener('timeupdate', () => {
-    if (!isNaN(audio.currentTime)) {
-      sessionStorage.setItem('nasyid-time', audio.currentTime.toString());
-    }
+    sessionStorage.setItem(
+      'nasyid-time',
+      audio.currentTime.toString()
+    );
   });
 
   window.addEventListener('beforeunload', () => {
-    sessionStorage.setItem('nasyid-time', audio.currentTime.toString());
-    sessionStorage.setItem('nasyid-playing', audio.paused ? 'false' : 'true');
-    if (!audio.muted) sessionStorage.setItem('nasyid-unmuted', 'true');
+    sessionStorage.setItem(
+      'nasyid-time',
+      audio.currentTime.toString()
+    );
   });
 
-  // === 11. VISIBILITY ===
+  // === 11. KEMBALI KE TAB ===
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && audio.paused && !wasPaused) {
-      audio.muted = !wasUnmuted;
-      audio.play().catch(() => {});
+    if (
+      !document.hidden &&
+      audio.paused &&
+      !wasPaused
+    ) {
+      startNasyid();
     }
   });
+
 })();
