@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Fudhail Al Atsary</title>
+  <link rel="icon" type="image/jpeg" href="./assets/images/images.png" />
+  <link rel="apple-touch-icon" href="./assets/images/images.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="about">
+  <div class="page-transition-overlay" id="pageOverlay"></div>
+  <header class="nav-wrap" id="navbar">
+    <nav class="nav container">
+      <a href="index.html" class="nav-brand"><span class="brand-mark">FA</span><span class="brand-name">Fudhail<span class="dot">.</span></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" data-nav="home"><span class="nav-num">01</span>Home</a></li>
+        <li><a href="about.html" class="nav-link active" data-nav="about"><span class="nav-num">02</span>About</a></li>
+        <li><a href="skill.html" class="nav-link" data-nav="skill"><span class="nav-num">03</span>Skill</a></li>
+        <li><a href="project.html" class="nav-link" data-nav="project"><span class="nav-num">04</span>Project</a></li>
+        <li><a href="contact.html" class="nav-link" data-nav="contact"><span class="nav-num">05</span>Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+  <!-- TOMBOL AUDIO BARU — NASYID ONLY -->
+  <div class="nav-audio-wrap" id="navAudioWrap">
+    <button class="nav-audio-btn" id="navAudioBtn" aria-label="Toggle Nasyid">
+      <i data-lucide="music" class="na-icon-idle"></i>
+      <i data-lucide="pause" class="na-icon-pause"></i>
+      <span class="na-pulse"></span>
+    </button>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <i data-lucide="sun" class="icon-sun"></i>
+    <i data-lucide="moon" class="icon-moon"></i>
+  </button>
+  <a href="contact.html" class="btn-hire">Hire Me</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+</div>
+
+<!-- Audio source — Nasyid -->
+<audio id="audioNasyid" loop preload="auto" playsinline muted>
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+  <!-- Fallback URL jika file lokal belum ada -->
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+</audio>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <span class="mono crumb">/ 02 — ABOUT</span>
+        <h1 class="page-title reveal-up">A santri's journey<br>through <span class="italic accent-2">code</span> &amp; craft.</h1>
+        <p class="page-sub reveal-up">Balancing the pursuit of religious knowledge with the discipline of modern web development — building with intention, humility, and purpose.</p>
+      </div>
+    </section>
+
+    <!-- Intro + portrait -->
+    <section class="content-section container">
+      <div class="about-intro-grid reveal-up">
+        <div class="about-portrait">
+          <img src="assets/images/pp.jpeg" alt="Portrait">
+          <span class="mono portrait-tag">FIG. 01 / THE MAKER</span>
+        </div>
+        <div class="about-intro-text">
+          <span class="mono label accent">INTRODUCTION</span>
+          <h2>Hi, I'm Fudhail — a santri who builds for the web.</h2>
+          <p>I'm a student at a pesantren in purworejo, Indonesia, where I spend my days studying religious sciences and my evenings writing code. This dual life taught me discipline, patience, and the value of doing things properly.</p>
+          <p>My work sits at the intersection of <strong>frontend engineering</strong> and <strong>UI/UX design</strong>. I care about how interfaces feel — the rhythm of a layout, the clarity of a hierarchy, the calmness of a well-spaced page.</p>
+          <div class="about-quick-facts">
+            <div><span class="mono label">NAME</span><span>Fudhail Al Atsary</span></div>
+            <div><span class="mono label">LOCATION</span><span>Purwakarta, Indonesia</span></div>
+            <div><span class="mono label">FOCUS</span><span>Web Dev · Frontend · UI/UX</span></div>
+            <div><span class="mono label">STATUS</span><span>Open for collaboration</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="content-section tight container">
+      <blockquote class="quote-block reveal-up">
+        <span class="mono accent">من جد وجد</span>
+        <p>"Whoever strives, shall find."</p>
+        <cite class="mono">— Personal Motto</cite>
+      </blockquote>
+    </section>
+
+    <!-- Timeline -->
+    <section class="content-section container">
+      <div class="section-head reveal-up">
+        <span class="mono section-num">/ 01</span>
+        <h2 class="section-title">My Journey</h2>
+        <span class="mono section-tag">TIMELINE</span>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal-up">
+          <span class="tl-year mono">2026</span>
+          <div class="tl-body">
+            <h3>Structuring the craft</h3>
+            <p>Learned the fundamentals of JavaScript, working with JSON APIs, and building interactive interfaces with React.js. Built small projects for friends and classmates — the first taste of real feedback.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal-up">
+          <span class="tl-year mono">2026   </span>
+          <div class="tl-body">
+            <h3>Building with purpose</h3>
+            <p>Committed to producing refined, human-centered web products. Currently deepening my mastery of component-driven architecture, state management, and modern styling tools like Tailwind CSS to bridge clean design with functional code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy + Statistics -->
+    <section class="content-section container">
+      <div class="philosophy-grid">
+        <div class="phil-card reveal-up">
+          <span class="mono accent">PHILOSOPHY — 01</span>
+          <h3>Purpose over polish.</h3>
+          <p>Design is not decoration. Every layout decision must serve clarity and meaning.</p>
+        </div>
+        <div class="phil-card reveal-up">
+          <span class="mono accent">PHILOSOPHY — 02</span>
+          <h3>Discipline is freedom.</h3>
+          <p>The structure of santri life taught me that consistent, quiet practice builds lasting skill.</p>
+        </div>
+        <div class="phil-card reveal-up">
+          <span class="mono accent">PHILOSOPHY — 03</span>
+          <h3>Craft over speed.</h3>
+          <p>I would rather ship one considered interface than ten rushed ones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section container">
+      <div class="cta-inner reveal-up">
+        <span class="mono section-num">/ 02 — NEXT</span>
+        <h2 class="cta-title">See what I can <span class="italic accent-2">build.</span></h2>
+        <div class="hero-cta" style="justify-content:center">
+          <a href="project.html" class="btn btn-primary"><span>View Projects</span><i data-lucide="arrow-up-right"></i></a>
+          <a href="contact.html" class="btn btn-ghost"><span>Get in Touch</span><i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-mark">FA</span><p class="mono">BUILD WITH PURPOSE.</p></div>
+      <div class="footer-links">
+        <div class="footer-col"><span class="mono footer-head">SITEMAP</span><a href="index.html">Home</a><a href="about.html">About</a><a href="skill.html">Skill</a><a href="project.html">Project</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><span class="mono footer-head">SOCIAL</span><a href="https://github.com/alatsaryf11-byte" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/al_atsary1109" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span class="mono">© 2025 Fudhail Al Atsary.</span><span class="mono">PURWAKARTA, ID — <span id="clock"></span></span></div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animation.js"></script>
+</body>
+</html>

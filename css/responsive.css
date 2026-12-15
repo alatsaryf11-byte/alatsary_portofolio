@@ -1,0 +1,541 @@
+/* ============================================================
+   NAVBAR — MOBILE REBUILD (FIXED CLICK)
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .nav-wrap {
+    padding-block: 0.85rem;
+  }
+  .nav-wrap.scrolled {
+    padding-block: 0.7rem;
+  }
+
+  /* Navbar itself establishes a stacking context above the drawer */
+  .nav {
+    position: relative;
+    z-index: 1002;
+    gap: 0.75rem;
+  }
+
+  .nav-brand {
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1003;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+    /* ---------- Full-screen drawer (Atas ke Bawah) ---------- */
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 5.5rem 1.5rem 2rem;
+    margin: 0;
+    background: var(--bg);
+    border: 0;
+    
+    /* Animasi Atas ke Bawah */
+    transform: translateY(-100%); 
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+    
+    z-index: 999;
+    overflow-y: auto;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  
+  .nav-links.open {
+    /* Muncul dari atas */
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 1.35rem;
+    padding: 1.1rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .nav-link .nav-num {
+    font-size: 0.65rem;
+    color: var(--accent);
+  }
+  .nav-link.active::after { display: none; }
+  .nav-link.active { color: var(--accent-2); }
+
+  /* ---------- Actions: always on top of drawer ---------- */
+  .nav-actions {
+    position: relative;
+    z-index: 1003;                   /* above the drawer (999) */
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+  .btn-hire { display: none; }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .theme-toggle i { width: 16px; height: 16px; }
+
+  /* Hamburger button — topmost, clickable */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    position: relative;
+    z-index: 1003;
+    background: var(--bg);           /* hide drawer content behind it */
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+  }
+  .menu-toggle.open {
+    background: var(--bg);
+  }
+  .menu-toggle.open span:nth-child(1) {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .menu-toggle.open span:nth-child(2) {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* Prevent body scroll when drawer open */
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* ❌ REMOVE this */
+  /* .hero-right { order: -1; } */
+
+  /* ✅ Image stays in natural order (below text) */
+  .hero-right {
+    justify-content: center;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .profile-frame {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .hero-title { max-width: 100%; }
+  .stack-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: clamp(6rem, 16vh, 8rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero-container {
+    gap: 2rem;
+  }
+
+  /* Image naturally sits AFTER the text */
+  .hero-right {
+    order: 0;
+    margin-top: 0.5rem;
+  }
+
+  .profile-frame {
+    max-width: min(300px, 82vw);
+    aspect-ratio: 4 / 5;
+    padding: 12px;
+    margin-inline: auto;
+  }
+
+  .frame-tag {
+    top: -1.6rem;
+    left: 0;
+    font-size: 0.58rem;
+  }
+
+  .frame-vertical { display: none; }
+
+  .hero-float-card {
+    left: 50%;
+    bottom: -1.6rem;
+    transform: translateX(-50%);
+    padding: 0.7rem 1.1rem;
+    text-align: center;
+  }
+  .fc-num { font-size: 1.5rem; }
+  .fc-label { font-size: 0.58rem; }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.9rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-meta {
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+  .hero-meta .mono { font-size: 0.65rem; }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    margin-bottom: 1.8rem;
+  }
+  .hero-cta .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero-motto { padding-left: 0.9rem; }
+  .motto-ar { font-size: 1.25rem; }
+  .motto-tr { font-size: 0.8rem; }
+
+  .scroll-indicator { display: none; }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-card {
+    padding: 1.6rem 1.2rem;
+  }
+  .stat-value {
+    font-size: clamp(2rem, 6vw, 2.6rem);
+  }
+  .stat-label {
+    font-size: 0.62rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-section {
+    padding-block: 3rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+  }
+  .stat-card {
+    padding: 1.3rem 1rem;
+    gap: 0.35rem;
+    min-height: 120px;
+    justify-content: center;
+  }
+  .stat-value {
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  .section-head .section-num { order: 1; }
+  .section-head .section-title { order: 2; font-size: 1.6rem; }
+  .section-head .section-tag,
+  .section-head .link-arrow { order: 3; font-size: 0.62rem; }
+  .section-head .link-arrow { align-self: flex-start; }
+}
+
+@media (max-width: 900px) {
+  /* Intro: portrait on top, text below, both centered */
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .about-portrait {
+    order: -1;
+    max-width: min(320px, 80vw);
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .portrait-tag {
+    bottom: 0.6rem;
+    left: 0.6rem;
+    font-size: 0.55rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .about-intro-text h2 {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+  }
+  .about-intro-text p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* Quick facts: single column on tablet, tighter */
+  .about-quick-facts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+  }
+  .about-quick-facts span:last-child {
+    font-size: 0.88rem;
+  }
+
+  /* Philosophy: single column */
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .phil-card {
+    padding: 1.6rem 1.4rem;
+  }
+  .phil-card h3 {
+    font-size: 1.15rem;
+  }
+  .phil-card p {
+    font-size: 0.88rem;
+  }
+
+  /* Skills grid */
+  .skill-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Proficiency rows */
+  .prof-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+    padding: 1rem 0;
+  }
+  .prof-name { font-size: 0.95rem; }
+  .prof-note {
+    grid-column: 1 / -1;
+    text-align: left;
+    font-size: 0.6rem;
+  }
+  .prof-dots { gap: 0.3rem; }
+  .prof-dots span { width: 9px; height: 9px; }
+}
+
+@media (max-width: 600px) {
+  /* Timeline — remove the dot pseudo-element collision */
+  .tl-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.6rem 0 1.6rem 0;
+    padding-left: 0;
+  }
+  .tl-item::before { display: none; }
+  .tl-year {
+    margin-left: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--accent-2);
+  }
+  .tl-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+  .tl-body p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  /* Quote block tighter */
+  .quote-block {
+    padding: 2rem 0.5rem;
+  }
+  .quote-block .mono { font-size: 1.15rem; }
+  .quote-block p {
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+
+  /* Quick facts single column on phones */
+  .about-quick-facts {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Page hero title cleanup */
+  .page-title {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    letter-spacing: -0.03em;
+  }
+  .page-sub {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .page-hero {
+    padding-top: clamp(6rem, 14vh, 8rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact-info {
+    padding-top: 0;
+    gap: 1.5rem;
+  }
+
+  .email-copy {
+    font-size: clamp(1.2rem, 5vw, 2rem);
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    word-break: break-word;
+  }
+  .email-copy .email-text {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .email-copy .copy-icon i { width: 16px; height: 16px; }
+}
+
+@media (max-width: 600px) {
+  /* Email band */
+  .email-band {
+    padding-block: 2rem;
+    gap: 0.6rem;
+  }
+  .email-band .label {
+    font-size: 0.6rem;
+  }
+  .email-copy {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .copy-feedback {
+    font-size: 0.62rem;
+  }
+
+  /* Form */
+  .contact-form {
+    gap: 1.1rem;
+  }
+  .field label {
+    font-size: 0.62rem;
+  }
+  .field input,
+  .field textarea {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  .field textarea {
+    min-height: 120px;
+  }
+  .field-error {
+    font-size: 0.6rem;
+  }
+
+  #submitBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.4rem;
+    font-size: 0.92rem;
+  }
+
+  .form-status {
+    font-size: 0.65rem;
+    line-height: 1.5;
+  }
+
+  /* Info blocks */
+  .info-block .label {
+    font-size: 0.58rem;
+  }
+  .info-block p {
+    font-size: 0.88rem;
+  }
+  .social-links a {
+    font-size: 0.88rem;
+    padding: 0.55rem 0;
+  }
+  .info-quote .mono {
+    font-size: 1.05rem;
+  }
+  .info-quote p {
+    font-size: 0.88rem;
+  }
+}
+
+/* ============================================================
+   GLOBAL SAFETY NET
+   ============================================================ */
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .container {
+    padding-inline: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  /* Prevent any child from forcing width */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Prevent long words breaking layout */
+  h1, h2, h3, h4, p, a, span, li {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+}

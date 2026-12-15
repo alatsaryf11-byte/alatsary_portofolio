@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Fudhail Al Atsary</title>
+    <link rel="icon" type="image/jpeg" href="./assets/images/images.png" />
+    <link rel="apple-touch-icon" href="./assets/images/images.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animation.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  </head>
+  <body data-page="project">
+    <div class="page-transition-overlay" id="pageOverlay"></div>
+    <header class="nav-wrap" id="navbar">
+      <nav class="nav container">
+        <a href="index.html" class="nav-brand"
+          ><span class="brand-mark">FA</span
+          ><span class="brand-name">Fudhail<span class="dot">.</span></span></a
+        >
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="index.html" class="nav-link" data-nav="home"
+              ><span class="nav-num">01</span>Home</a
+            >
+          </li>
+          <li>
+            <a href="about.html" class="nav-link" data-nav="about"
+              ><span class="nav-num">02</span>About</a
+            >
+          </li>
+          <li>
+            <a href="skill.html" class="nav-link" data-nav="skill"
+              ><span class="nav-num">03</span>Skill</a
+            >
+          </li>
+          <li>
+            <a href="project.html" class="nav-link active" data-nav="project"
+              ><span class="nav-num">04</span>Project</a
+            >
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link" data-nav="contact"
+              ><span class="nav-num">05</span>Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-actions">
+  <!-- TOMBOL AUDIO BARU — NASYID ONLY -->
+  <div class="nav-audio-wrap" id="navAudioWrap">
+    <button class="nav-audio-btn" id="navAudioBtn" aria-label="Toggle Nasyid">
+      <i data-lucide="music" class="na-icon-idle"></i>
+      <i data-lucide="pause" class="na-icon-pause"></i>
+      <span class="na-pulse"></span>
+    </button>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <i data-lucide="sun" class="icon-sun"></i>
+    <i data-lucide="moon" class="icon-moon"></i>
+  </button>
+  <a href="contact.html" class="btn-hire">Hire Me</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+</div>
+
+<!-- Audio source — Nasyid -->
+<audio id="audioNasyid" loop preload="auto" playsinline muted>
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+  <!-- Fallback URL jika file lokal belum ada -->
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+</audio>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-grid" aria-hidden="true"></div>
+        <div class="container">
+          <span class="mono crumb">/ 04 — PROJECT</span>
+          <h1 class="page-title reveal-up">
+            Selected <span class="italic accent-2">works</span><br />&amp; case
+            studies.
+          </h1>
+          <p class="page-sub reveal-up">
+            A curated selection of projects — designed and built with intention.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="content-section tight container">
+        <div class="filter-bar reveal-up" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Project</button>
+          <button class="filter-btn" data-filter="design">English</button>
+        </div>
+      </section>
+
+      <!-- Featured project -->
+      <section class="container">
+        <article class="featured-project reveal-up" data-cat="web">
+          <div class="fp-visual">
+            <img
+              src="assets/images/certificate.png"
+              alt="Sertifikat Web Development"
+              class="gambar-blur"
+            />
+            <span class="fp-badge mono">certificate</span>
+          </div>
+          <div class="fp-info">
+            <div class="project-meta">
+              <span class="mono">01 / certificate</span
+              ><span class="mono">2026</span>
+            </div>
+            <h2>Dasar Web Development</h2>
+            <p>
+              An official credential validating core competency in modern web
+              development. Focused on writing clean code, structuring web
+              layouts, and implementing interactive user interfaces from the
+              ground up.
+            </p>
+            <div class="badges">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span
+              ><span>Web Fundamentals</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Project grid -->
+      <section class="content-section container">
+        <div class="project-grid" id="projectGrid">
+
+          <article class="project-card reveal-up" data-cat="web">
+            <div class="project-thumb">
+              <img
+                src="assets/images/crewagenda.jpeg"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">02 / WEB APP</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>CrewAgenda</h3>
+              <p>A community event and agenda web app to organize schedules, track upcoming activities, and keep members aligned.</p>
+              <div class="badges">
+                <span>REACT</span><span>TAILWIND</span><span>VITE</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://alatsaryf11-byte.github.io/CrewAgenda/" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/introduction.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">03 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>English Self-Introduction</h3>
+              <p>
+                A brief introduction sharing my journey as a santri, programmer, and lifelong learner driven by curiosity and meaningful creation.
+              </p>
+              <div class="badges">
+                <span>PUBLIC SPEAKING</span><span>STORYTELLING</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1muXGfSHigo9S_xszFWa9OQiREWlK_Nq6/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/activity.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">04 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>Daily Activity in the Pesantren</h3>
+              <p>
+                An English video sharing a glimpse into daily life at the pesantren—a routine built on learning, worship, and discipline.
+              </p>
+              <div class="badges">
+                <span>PESANTREN LIFE</span><span>DAILY VLOG</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1a9I-LiLKuWZXH0aodAExsD7HICySL6Gr/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/family.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">05 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>Introducing My Family</h3>
+              <p>
+                A heartfelt English video introducing my small family—the people who bring warmth, support, and endless blessings into my life.
+              </p>
+              <div class="badges">
+                <span>FAMILY</span><span>STORYTELLING</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1DLY6xLZ3tfoD0ZxN2mcrIA7elFlkT6xR/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/hometown.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">06 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>Introducing My Hometown: Purwakarta</h3>
+              <p>
+                An English video introducing Purwakarta—a small town full of beauty, culture, and cherished memories I call home.
+              </p>
+              <div class="badges">
+                <span>HOMETOWN</span><span>CULTURE</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1E4F1ZhBCIpINTbGij88SSywnrPB-tW-J/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/Podcast.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">07 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>English Podcast: Talk, Learn & Grow</h3>
+              <p>
+                An introductory podcast episode in English built around meaningful conversations, shared stories, and mutual growth.
+              </p>
+              <div class="badges">
+                <span>SPEAKING</span><span>CONVERSATION</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1Sf1UOb8Nh_9bTJ2lPaDKhx7OhIaKMuyM/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-cat="design">
+            <div class="project-thumb">
+              <img
+                src="assets/img/RolePlay.png"
+                alt="Project"
+              />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="mono">08 / ENGLISH</span
+                ><span class="mono">2026</span>
+              </div>
+              <h3>Live the Story: A Role-Play Intro</h3>
+              <p>
+                A brief English introduction exploring how role play builds creativity, empathy, and confident spoken English.
+              </p>
+              <div class="badges">
+                <span>ENGLISH</span><span>ROLE PLAY</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://drive.google.com/file/d/1MpOoyqIFLJJZ25XOLYoS7-zyvIkif0tt/view?usp=drive_link" class="btn btn-primary"
+                  ><span>Live Preview</span><i data-lucide="external-link"></i
+                ></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="cta-section container">
+        <div class="cta-inner reveal-up">
+          <span class="mono section-num">/ 07 — COLLABORATE</span>
+          <h2 class="cta-title">
+            Want to build something
+            <span class="italic accent-2">together?</span>
+          </h2>
+          <a href="contact.html" class="btn btn-primary btn-lg"
+            ><span>Get in Touch</span><i data-lucide="arrow-up-right"></i
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark">FA</span>
+          <p class="mono">BUILD WITH PURPOSE.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <span class="mono footer-head">SITEMAP</span
+            ><a href="index.html">Home</a><a href="about.html">About</a
+            ><a href="skill.html">Skill</a><a href="project.html">Project</a
+            ><a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-col">
+            <span class="mono footer-head">SOCIAL</span
+            ><a
+              href="https://github.com/alatsaryf11-byte"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            ><a
+              href="https://instagram.com/al_atsary1109"
+              target="_blank"
+              rel="noopener"
+              >Instagram</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span class="mono">© 2025 Fudhail Al Atsary.</span
+        ><span class="mono">PURWAKARTA, ID — <span id="clock"></span></span>
+      </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+    <script>
+      // Project filter
+      const filterBtns = document.querySelectorAll("#filterBar .filter-btn");
+      const projectCards = document.querySelectorAll(
+        "#projectGrid .project-card",
+      );
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // 1. Pindahkan class 'active' ke tombol yang diklik
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          // 2. Ambil nilai kategori dari tombol
+          const selectedFilter = btn.getAttribute("data-filter");
+
+          // 3. Tampilkan atau sembunyikan card sesuai kategori
+          projectCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-cat");
+
+            if (selectedFilter === "all" || cardCategory === selectedFilter) {
+              card.style.display = ""; // Menampilkan card kembali ke default CSS (grid/flex)
+            } else {
+              card.style.display = "none"; // Menyembunyikan card
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

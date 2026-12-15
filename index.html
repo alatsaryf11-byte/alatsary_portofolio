@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fudhail Al Atsary — Designing & Building Digital Experiences</title>
+  <meta name="description" content="Fudhail Al Atsary — Santri Programmer, Web Developer, UI/UX Enthusiast based in Purwakarta, Indonesia.">
+
+  <link rel="icon" type="image/jpeg" href="./assets/images/images.png" />
+  <link rel="apple-touch-icon" href="./assets/images/images.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="home">
+  <!-- === OPENING PRELOADER === -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-text">
+        <span class="mono">WELCOME TO PORTOFOLIO PROJECT</span>
+        <span class="mono accent-2">BUILD WITH PURPOSE.</span>
+      </div>
+      <div class="preloader-counter">
+        <span id="preloadPercent">0</span><span class="percent">%</span>
+      </div>
+    </div>
+    <!-- Garis progress di bawah -->
+    <div class="preloader-bar"><span id="preloadBar"></span></div>
+  </div>
+
+  <div class="page-transition-overlay" id="pageOverlay"></div>
+
+  <!-- ===== NAVIGATION ===== --> 
+  <header class="nav-wrap" id="navbar">
+    <nav class="nav container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-mark">FA</span>
+        <span class="brand-name">Fudhail<span class="dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active" data-nav="home"><span class="nav-num">01</span>Home</a></li>
+        <li><a href="about.html" class="nav-link" data-nav="about"><span class="nav-num">02</span>About</a></li>
+        <li><a href="skill.html" class="nav-link" data-nav="skill"><span class="nav-num">03</span>Skill</a></li>
+        <li><a href="project.html" class="nav-link" data-nav="project"><span class="nav-num">04</span>Project</a></li>
+        <li><a href="contact.html" class="nav-link" data-nav="contact"><span class="nav-num">05</span>Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+  <!-- TOMBOL AUDIO BARU — NASYID ONLY -->
+  <div class="nav-audio-wrap" id="navAudioWrap">
+    <button class="nav-audio-btn" id="navAudioBtn" aria-label="Toggle Nasyid">
+      <i data-lucide="music" class="na-icon-idle"></i>
+      <i data-lucide="pause" class="na-icon-pause"></i>
+      <span class="na-pulse"></span>
+    </button>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <i data-lucide="sun" class="icon-sun"></i>
+    <i data-lucide="moon" class="icon-moon"></i>
+  </button>
+  <a href="contact.html" class="btn-hire">Hire Me</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+</div>
+
+<!-- Audio source — Nasyid -->
+<audio id="audioNasyid" autoplay loop preload="auto" playsinline>
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+  <!-- Fallback URL jika file lokal belum ada -->
+  <source src="assets/audio/The Way of The Tears - Exclusive Nasheed - Muhammad al Muqit.mp3" type="audio/mpeg">
+</audio>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <!-- Left: Editorial text -->
+        <div class="hero-left">
+          <div class="hero-meta reveal-up">
+            <span class="status-dot"></span>
+            <span class="mono">Available for freelance — 2026</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line reveal-line"><span>Designing &amp;</span></span>
+            <span class="line reveal-line"><span>Building</span></span>
+            <span class="line reveal-line"><span class="italic accent-2">Digital</span> Experiences.</span>
+          </h1>
+
+          <div class="hero-sub reveal-up">
+            <div class="hero-name-row">
+              <span class="mono accent">/ Fudhail Al Atsary</span>
+            </div>
+            <p class="hero-roles mono">Santri Programmer <span class="sep">|</span> Web Developer <span class="sep">|</span> UI/UX Enthusiast</p>
+            <p class="hero-desc">
+              A santri from Purwakarta merging the discipline of religious study with the craft of
+              modern web development — building purposeful, refined, and human-centered digital products.
+            </p>
+
+            <div class="hero-cta">
+              <a href="project.html" class="btn btn-primary">
+                <span>Explore My Work</span>
+                <i data-lucide="arrow-up-right"></i>
+              </a>
+              <a href="contact.html" class="btn btn-ghost">
+                <span>Let's Connect</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="hero-motto">
+              <span class="mono label">MOTTO</span>
+              <span class="motto-ar">مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ </span>
+              <span class="motto-tr">"Whoever takes a path upon which to obtain knowledge, Allah makes the path to Paradise easy for him."</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Profile visual -->
+        <div class="hero-right">
+          <div class="profile-frame reveal-scale">
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+
+            <div class="profile-img-wrap">
+              <!-- Replace with your photo -->
+              <img src="assets/images/profile.webp"
+                   alt="Fudhail Al Atsary" class="profile-img">
+              <div class="img-tint"></div>
+            </div>
+
+            <div class="frame-tag mono">FIG. 01 / PORTRAIT</div>
+            <div class="frame-vertical mono">PURWAKARTA · ID</div>
+          </div>
+
+          <div class="hero-float-card mono">
+            <span class="fc-num">01+</span>
+            <span class="fc-label">Years Learning<br>& Building</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span class="mono">SCROLL</span>
+        <div class="scroll-line"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ===== MARQUEE STRIP ===== -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PYTHON</span><span class="ast">✳</span>
+        <span>HTML5</span><span class="ast">✳</span>
+        <span>CSS</span><span class="ast">✳</span>
+        <span>TAILWIND</span><span class="ast">✳</span>
+        <span>BOOTSTRAP</span><span class="ast">✳</span>
+        <span>POSTGRESQL</span><span class="ast">✳</span>
+        <span>JSON API</span><span class="ast">✳</span>
+        <span>JAVASCRIPT</span><span class="ast">✳</span>
+        <span>REACT.JS</span><span class="ast">✳</span>
+        <span>PYTHON</span><span class="ast">✳</span>
+        <span>HTML5</span><span class="ast">✳</span>
+        <span>CSS</span><span class="ast">✳</span>
+        <span>TAILWIND</span><span class="ast">✳</span>
+        <span>BOOTSTRAP</span><span class="ast">✳</span>
+        <span>POSTGRESQL</span><span class="ast">✳</span>
+        <span>JSON API</span><span class="ast">✳</span>
+        <span>JAVASCRIPT</span><span class="ast">✳</span>
+        <span>REACT.JS</span><span class="ast">✳</span>
+      </div>
+    </div>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats-section container">
+      <div class="section-head reveal-up">
+        <span class="mono section-num">/ 01</span>
+        <h2 class="section-title">By the Numbers</h2>
+        <span class="mono section-tag">SELECTED METRICS</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal-up">
+          <span class="stat-value" data-count="20">0</span>
+          <span class="mono stat-label">Projects Completed</span>
+          <div class="stat-line"></div>
+        </div>
+        <div class="stat-card reveal-up">
+          <span class="stat-value" data-count="10">0</span>
+          <span class="mono stat-label">Technologies Mastered</span>
+          <div class="stat-line"></div>
+        </div>
+        <div class="stat-card reveal-up">
+          <span class="stat-value" data-count="1">0</span>
+          <span class="mono stat-label">Years of Learning</span>
+          <div class="stat-line"></div>
+        </div>
+        <div class="stat-card reveal-up">
+          <span class="stat-value" data-count="100" data-suffix="%">0</span>
+          <span class="mono stat-label">Commitment</span>
+          <div class="stat-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED WORKS ===== -->
+    <section class="featured-section container">
+      <div class="section-head reveal-up">
+        <span class="mono section-num">/ 02</span>
+        <h2 class="section-title">Selected Works</h2>
+        <a href="project.html" class="mono link-arrow">View all projects <i data-lucide="arrow-up-right"></i></a>
+      </div>
+
+      <div class="featured-grid">
+        
+        <article class="project-card reveal-up">
+          <div class="project-thumb">
+            <img src="assets/images/certificate.png" alt="Sertifikat Web Development" class="gambar-blur">
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="mono">01 / certificate</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>Dasar Web Development</h3>
+            <p>An official credential validating core competency in modern web
+              development. Focused on writing clean code, structuring web
+              layouts, and implementing interactive user interfaces from the
+              ground up.</p>
+            <div class="badges">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web Fundamentals</span>
+            </div>
+          </div>
+        </article>
+        <article class="project-card reveal-up">
+          <div class="project-thumb">
+            <img src="assets/images/crewagenda.jpeg" alt="Project preview">
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="mono">02 / WEB APP</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>CrewAgenda</h3>
+            <p>A community event and agenda web app to organize schedules, track upcoming activities, and keep members aligned.</p>
+            <div class="badges">
+              <span>REACT</span><span>TAILWIND</span><span>VITE</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== TECH STACK ===== -->
+    <section class="stack-section container">
+      <div class="section-head reveal-up">
+        <span class="mono section-num">/ 03</span>
+        <h2 class="section-title">Technology Stack</h2>
+        <a href="skill.html" class="mono link-arrow">Full skills <i data-lucide="arrow-up-right"></i></a>
+      </div>
+
+      <div class="stack-grid reveal-up">
+        <div class="stack-item"><span class="mono">Python</span><i data-lucide="terminal"></i></div>
+        <div class="stack-item"><span class="mono">HTML5</span><i data-lucide="code-2"></i></div>
+        <div class="stack-item"><span class="mono">CSS3</span><i data-lucide="palette"></i></div>
+        <div class="stack-item"><span class="mono">JavaScript</span><i data-lucide="braces"></i></div>
+        <div class="stack-item"><span class="mono">Tailwind</span><i data-lucide="wind"></i></div>
+        <div class="stack-item"><span class="mono">Bootstrap</span><i data-lucide="layout-grid"></i></div>
+        <div class="stack-item"><span class="mono">PostgreSQL</span><i data-lucide="database"></i></div>
+        <div class="stack-item"><span class="mono">json API</span><i data-lucide="server"></i></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section container">
+      <div class="cta-inner reveal-up">
+        <span class="mono section-num">/ 04 — LET'S COLLABORATE</span>
+        <h2 class="cta-title">Have a project in <span class="italic accent-2">mind?</span></h2>
+        <p>Let's build something purposeful and refined together.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg">
+          <span>Start a Conversation</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">FA</span>
+        <p class="mono">BUILD WITH PURPOSE.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <span class="mono footer-head">SITEMAP</span>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="skill.html">Skill</a>
+          <a href="project.html">Project</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-head">SOCIAL</span>
+          <a href="https://github.com/alatsaryf11-byte" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://instagram.com/al_atsary1109" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="mono">© 2025 Fudhail Al Atsary.</span>
+      <span class="mono">PURWAKARTA, ID — <span id="clock"></span></span>
+    </div>
+  </footer>
+
+     <!-- === FLOATING AUDIO PLAYLIST (MUROTAL + NASYID) === -->
+  <div class="audio-widget" id="audioWidget">
+    <!-- Tombol Utama -->
+    <button class="aw-main-btn" id="awMainBtn" aria-label="Play Audio">
+      <span class="aw-pulse"></span>
+      <i data-lucide="play" class="aw-icon-play"></i>
+      <i data-lucide="pause" class="aw-icon-pause"></i>
+      <i data-lucide="music" class="aw-icon-idle"></i>
+    </button>
+
+    <!-- Daftar Playlist -->
+    <div class="aw-playlist" id="awPlaylist">
+      <div class="aw-header">
+        <span class="mono aw-header-label">AUDIO PLAYER</span>
+        <button class="aw-close" id="awClose" aria-label="Close playlist">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <button class="aw-track" data-track="murotal" data-title="Surah Ar-Rahman" data-sub="Murotal">
+        <span class="aw-track-num mono">01</span>
+        <div class="aw-track-info">
+          <span class="aw-track-title">Surah Ar-Rahman</span>
+          <span class="aw-track-sub mono">Murotal · Mishary Alafasy</span>
+        </div>
+        <i data-lucide="play" class="aw-track-play"></i>
+      </button>
+
+      <button class="aw-track" data-track="nasyid" data-title="Nasyid Pilihan" data-sub="Nasyid">
+        <span class="aw-track-num mono">02</span>
+        <div class="aw-track-info">
+          <span class="aw-track-title">Nasyid Pilihan</span>
+          <span class="aw-track-sub mono">Nasyid · Islamic Song</span>
+        </div>
+        <i data-lucide="play" class="aw-track-play"></i>
+      </button>
+
+      <div class="aw-now-playing">
+        <span class="mono aw-np-label">NOW PLAYING</span>
+        <span class="aw-np-title" id="awNowPlaying">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio sources — ganti URL sesuai file Anda -->
+  <audio id="audioMurotal" loop preload="none">
+    <source src="https://server8.mp3quran.net/afs/055.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animation.js"></script>
+</body>
+</html>
