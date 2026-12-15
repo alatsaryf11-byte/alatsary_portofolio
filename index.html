@@ -329,56 +329,6 @@
     </div>
   </footer>
 
-     <!-- === FLOATING AUDIO PLAYLIST (MUROTAL + NASYID) === -->
-  <div class="audio-widget" id="audioWidget">
-    <!-- Tombol Utama -->
-    <button class="aw-main-btn" id="awMainBtn" aria-label="Play Audio">
-      <span class="aw-pulse"></span>
-      <i data-lucide="play" class="aw-icon-play"></i>
-      <i data-lucide="pause" class="aw-icon-pause"></i>
-      <i data-lucide="music" class="aw-icon-idle"></i>
-    </button>
-
-    <!-- Daftar Playlist -->
-    <div class="aw-playlist" id="awPlaylist">
-      <div class="aw-header">
-        <span class="mono aw-header-label">AUDIO PLAYER</span>
-        <button class="aw-close" id="awClose" aria-label="Close playlist">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
-      <button class="aw-track" data-track="murotal" data-title="Surah Ar-Rahman" data-sub="Murotal">
-        <span class="aw-track-num mono">01</span>
-        <div class="aw-track-info">
-          <span class="aw-track-title">Surah Ar-Rahman</span>
-          <span class="aw-track-sub mono">Murotal · Mishary Alafasy</span>
-        </div>
-        <i data-lucide="play" class="aw-track-play"></i>
-      </button>
-
-      <button class="aw-track" data-track="nasyid" data-title="Nasyid Pilihan" data-sub="Nasyid">
-        <span class="aw-track-num mono">02</span>
-        <div class="aw-track-info">
-          <span class="aw-track-title">Nasyid Pilihan</span>
-          <span class="aw-track-sub mono">Nasyid · Islamic Song</span>
-        </div>
-        <i data-lucide="play" class="aw-track-play"></i>
-      </button>
-
-      <div class="aw-now-playing">
-        <span class="mono aw-np-label">NOW PLAYING</span>
-        <span class="aw-np-title" id="awNowPlaying">—</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Audio sources — ganti URL sesuai file Anda -->
-  <audio id="audioMurotal" loop preload="none">
-    <source src="https://server8.mp3quran.net/afs/055.mp3" type="audio/mpeg">
-  </audio>
-
-
   <script src="js/theme.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
